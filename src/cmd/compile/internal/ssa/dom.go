@@ -206,8 +206,13 @@ func (f *Func) dominatorsLTOrig(entry *Block) []*Block {
 		// implement bucket as a linked list implemented
 		// in a pair of arrays.
 		vsw := vertex[semi[w]]
-		bucketLink[w] = bucketHead[vsw]
-		bucketHead[vsw] = w
+		if vsw == parent[w] {
+			// 半支配点是 DFS 父节点时，当前节点的 idom 已确定。
+			idom[w] = fromID[vsw]
+		} else {
+			bucketLink[w] = bucketHead[vsw]
+			bucketHead[vsw] = w
+		}
 
 		linkOrig(parent[w], w, ancestor)
 
