@@ -220,6 +220,7 @@ func (f *Func) dominatorsLTOrig(entry *Block) []*Block {
 				idom[v] = fromID[parent[w]]
 			}
 		}
+		bucketHead[parent[w]] = 0
 	}
 	// step 4 in toplas paper
 	for i := ID(2); i <= n; i++ {
